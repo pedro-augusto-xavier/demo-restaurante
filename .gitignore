@@ -1,0 +1,17 @@
+node_modules
+dist
+*.tsbuildinfo
+*.log
+.taste-skill
+
+# Segredos e configurações locais: nunca vão para o git.
+# Os valores reais ficam no .env (no seu computador) e nas variáveis de ambiente da Vercel.
+.env
+.env.*
+!.env.example
+.vercel
+
+# Anotações internas do Pedro (ficam só no computador, fora do repositório público)
+NOTAS-NOITE.md
+PREPARAR-DEPLOY.md
+SEGURANCA.md
