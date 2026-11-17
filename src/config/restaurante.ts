@@ -137,7 +137,7 @@ export const config: Config = {
         parte: 'cozinha',
         foto: { src: M + 'prato-sugestoes.jpg', alt: { pt: 'Prato autoral do chef, visto de cima', en: "The chef's signature dish, seen from above" } },
         itens: [
-          { id: 'truta-defumada', nome: { pt: 'Truta defumada na casa', en: 'House-smoked trout' }, descricao: { pt: 'Purê de mandioquinha e manteiga de ervas', en: 'Arracacha purée and herb butter' }, preco: 78 },
+          { id: 'truta-defumada', nome: { pt: 'Truta defumada', en: 'Smoked trout' }, descricao: { pt: 'Defumada na casa, com purê de mandioquinha e manteiga de ervas', en: 'Smoked in house, with arracacha purée and herb butter' }, preco: 78 },
           { id: 'joelho-de-porco', nome: { pt: 'Joelho de porco assado', en: 'Roast pork knuckle' }, descricao: { pt: 'Seis horas no forno, chucrute e mostarda escura', en: 'Six hours in the oven, sauerkraut and dark mustard' }, preco: 84 },
           { id: 'risoto-cogumelos', nome: { pt: 'Risoto de cogumelos da serra', en: 'Mountain mushroom risotto' }, descricao: { pt: 'Parmesão curado e azeite de trufas', en: 'Aged parmesan and truffle oil' }, preco: 72 },
           { id: 'costela-fogo-de-chao', nome: { pt: 'Costela no fogo de chão', en: 'Fire-pit beef ribs' }, descricao: { pt: 'Doze horas na brasa, farofa de banana e vinagrete', en: 'Twelve hours over the coals, banana farofa and vinaigrette' }, preco: 89 },
