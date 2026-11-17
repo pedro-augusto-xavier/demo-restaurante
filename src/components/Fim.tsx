@@ -5,7 +5,7 @@ import { horariosReserva } from '../data/pagina';
 import { enviar, mensagemDeErro } from '../lib/api';
 import { useStatus } from '../lib/horario';
 import { idioma, tx } from '../lib/idioma';
-import { curvaDeEntrada, gsap } from '../lib/movimento';
+import { curvaDeEntrada, gsap, rolarPara } from '../lib/movimento';
 import { ui } from '../lib/textos';
 import { AvisoDemo, CampoRobo, NomeTelefone } from './Campos';
 import { Renda } from './Renda';
@@ -187,7 +187,20 @@ export function Reservar({ reduzido }: { reduzido: boolean }) {
   const [envio, setEnvio] = useState<Envio>({ estado: 'montando' });
   const [erro, setErro] = useState('');
   const contato = useRef({ nome: '', telefone: '' });
+  const feito = useRef<HTMLDivElement>(null);
   useTitulo(raiz, !reduzido);
+
+  // A confirmação é bem mais curta que o formulário: no celular ela ficava acima da tela e a pessoa
+  // via só o rodapé. Traz a confirmação para o meio da tela e leva o foco do teclado junto.
+  useEffect(() => {
+    const el = feito.current;
+    if (envio.estado !== 'feito' || !el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      rolarPara(Math.max(0, window.scrollY + r.top - (window.innerHeight - r.height) / 2), 0.8);
+    }
+    el.focus({ preventScroll: true });
+  }, [envio.estado]);
   // a frase troca subindo de trás da máscara
   useLayoutEffect(() => {
     if (reduzido || !frase.current) return;
@@ -247,7 +260,7 @@ export function Reservar({ reduzido }: { reduzido: boolean }) {
             </span>
           </h2>
           {envio.estado === 'feito' ? (
-            <div className="feito" role="status">
+            <div className="feito" role="status" ref={feito} tabIndex={-1}>
               <p className="feito__titulo">{ui.reservaFeita}</p>
               <p className="feito__codigo">{ui.reservaCodigo(envio.codigo)}</p>
               <p>{envio.resumo}</p>
