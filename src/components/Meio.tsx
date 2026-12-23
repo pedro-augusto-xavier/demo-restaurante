@@ -183,7 +183,6 @@ export function Cardapio({ reduzido }: { reduzido: boolean }) {
             t.secao === tela.secao ? (
               <li key={t.nome} className={i === ativa ? 'is-on' : ''}>
                 <button type="button" aria-current={i === ativa || undefined} onClick={() => irPara(i)}>
-                  <span className="rotulo">{String(i + 1).padStart(2, '0')}</span>
                   {t.nome}
                 </button>
               </li>
@@ -220,7 +219,7 @@ export function Cardapio({ reduzido }: { reduzido: boolean }) {
 
       <p className="cardapio__nota rotulo">{tx(config.cardapio.nota)}</p>
       <p className="cardapio__conta rotulo" aria-hidden="true">
-        <b>{String(ativa + 1).padStart(2, '0')}</b> / {String(N).padStart(2, '0')}
+        <b>{ativa + 1}</b> / {N}
       </p>
     </section>
   );
@@ -302,11 +301,12 @@ export function Casa({ reduzido }: { reduzido: boolean }) {
 const CX = 500;
 const CY = 490;
 const R = 440;
+const R0 = 250; // o ponteiro começa aqui: o centro é da hora escrita
 const DURA = 2.6; // telas de rolagem do ponteiro
 
 function horaEm(t: number) {
   const min = Math.round((dia.abre * 60 + t * (dia.fecha - dia.abre) * 60) / 5) * 5;
-  return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
+  return ui.relogio(Math.floor(min / 60), min % 60);
 }
 
 export function Dia({ reduzido }: { reduzido: boolean }) {
@@ -335,6 +335,8 @@ export function Dia({ reduzido }: { reduzido: boolean }) {
           const a = Math.PI * (1 - p);
           const x = CX + R * Math.cos(a);
           const y = CY - R * Math.sin(a);
+          agulha.current?.setAttribute('x1', (CX + R0 * Math.cos(a)).toFixed(1));
+          agulha.current?.setAttribute('y1', (CY - R0 * Math.sin(a)).toFixed(1));
           agulha.current?.setAttribute('x2', x.toFixed(1));
           agulha.current?.setAttribute('y2', y.toFixed(1));
           ponta.current?.setAttribute('cx', x.toFixed(1));
@@ -373,12 +375,11 @@ export function Dia({ reduzido }: { reduzido: boolean }) {
               return <line key={k} x1={CX + R * Math.cos(a)} y1={CY - R * Math.sin(a)} x2={CX + r2 * Math.cos(a)} y2={CY - r2 * Math.sin(a)} />;
             })}
           </g>
-          <line ref={agulha} className="mostrador__agulha" x1={CX} y1={CY} x2={reduzido ? CX + R : CX - R} y2={CY} />
+          <line ref={agulha} className="mostrador__agulha" x1={reduzido ? CX + R0 : CX - R0} y1={CY} x2={reduzido ? CX + R : CX - R} y2={CY} />
           <circle ref={ponta} className="mostrador__ponta" cx={reduzido ? CX + R : CX - R} cy={CY} r="5" />
-          <circle className="mostrador__eixo" cx={CX} cy={CY} r="4" />
         </svg>
-        <span className="mostrador__fim mostrador__fim--a rotulo">{dia.abre}:00</span>
-        <span className="mostrador__fim mostrador__fim--b rotulo">{dia.fecha}:00</span>
+        <span className="mostrador__fim mostrador__fim--a rotulo">{ui.hora(`${dia.abre}:00`)}</span>
+        <span className="mostrador__fim mostrador__fim--b rotulo">{ui.hora(`${dia.fecha}:00`)}</span>
       </div>
 
       <ol className="momentos">

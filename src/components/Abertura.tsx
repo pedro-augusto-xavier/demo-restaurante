@@ -77,6 +77,9 @@ const ITENS = (
  * No topo da página fica mais baixa (dentro do hero); some ao rolar para baixo e volta ao rolar para cima.
  * O menu abre para baixo dentro da própria caixa.
  */
+/** Ação principal do site: reservar, ou o WhatsApp quando a reserva está desligada. */
+const CTA = config.secoes.reserva ? [ui.ctaReservar, '#reservar'] : [ui.ctaWhatsapp, whatsappLink()];
+
 export function Nav() {
   const status = useStatus();
   const [aberto, setAberto] = useState(false);
@@ -101,7 +104,6 @@ export function Nav() {
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, [aberto]);
-  const cta = config.secoes.reserva ? [ui.ctaReservar, '#reservar'] : [ui.ctaWhatsapp, whatsappLink()];
   return (
     <header className="nav" data-estado={aberto ? 'volta' : estado} data-aberto={aberto || undefined}>
       <div className="nav__pilula">
@@ -132,7 +134,6 @@ export function Nav() {
               {ITENS.map(([nome, href], i) => (
                 <li key={href} style={{ ['--i' as string]: i }}>
                   <a href={href} onClick={() => setAberto(false)}>
-                    <span className="rotulo">{String(i + 1).padStart(2, '0')}</span>
                     {nome}
                   </a>
                 </li>
@@ -144,8 +145,8 @@ export function Nav() {
                 <br />
                 {restaurante.endereco[1]}
               </p>
-              <a className="sublinha" href={cta[1]} onClick={() => setAberto(false)}>
-                {cta[0]}
+              <a className="sublinha" href={CTA[1]} onClick={() => setAberto(false)}>
+                {CTA[0]}
               </a>
               {config.idiomas.length > 1 ? (
                 <p className="menu__idiomas rotulo" role="group" aria-label={ui.idioma}>
@@ -256,6 +257,8 @@ export function Filme({ iniciar, reduzido }: { iniciar: boolean; reduzido: boole
             const t = st.progress * total;
             setCena(Math.max(0, Math.min(n - 1, Math.floor((t - ABERTURA) / POR_CENA))));
             if (st.progress > 0.01) setRolou(true);
+            // invisível também não recebe clique nem foco
+            palco.querySelector<HTMLElement>('.hero__pe')!.inert = t > 0.12;
           },
         },
       });
@@ -263,7 +266,7 @@ export function Filme({ iniciar, reduzido }: { iniciar: boolean; reduzido: boole
       tl.to(proxy, { k: 1, duration: ABERTURA, ease: 'power1.inOut', onUpdate: () => abrir(proxy.k) }, 0)
         .to('.hero__a', { x: () => -(palco.querySelector('.hero__a')!.getBoundingClientRect().right - palco.getBoundingClientRect().left) - 24, duration: ABERTURA, ease: 'power1.inOut' }, 0)
         .to('.hero__b', { x: () => palco.getBoundingClientRect().right - palco.querySelector('.hero__b')!.getBoundingClientRect().left + 24, duration: ABERTURA, ease: 'power1.inOut' }, 0)
-        .to('.hero__pe', { opacity: 0, y: 12, duration: 0.12 }, 0)
+        .fromTo('.hero__pe', { opacity: 1, y: 0 }, { opacity: 0, y: 12, duration: 0.12, immediateRender: false }, 0)
         .fromTo('.filme__sombra', { opacity: 0 }, { opacity: 1, duration: 0.3 }, ABERTURA - 0.3)
         .fromTo('.filme__hud', { opacity: 0 }, { opacity: 1, duration: 0.2 }, ABERTURA - 0.2)
         .fromTo('.filme__barra i', { scaleX: 0 }, { scaleX: 1, duration: POR_CENA * n }, ABERTURA);
@@ -346,11 +349,11 @@ export function Filme({ iniciar, reduzido }: { iniciar: boolean; reduzido: boole
       <div className="hero__pe">
         <p className="hero__descricao">{tx(config.descricao)}</p>
         <div className="hero__links">
+          <a className="hero__cta" href={CTA[1]}>
+            {CTA[0]}
+          </a>
           <a className="sublinha" href="#cardapio">
             {ui.heroCardapio}
-          </a>
-          <a className="sublinha" href={config.secoes.visite ? '#visite' : '#contato'}>
-            {ui.heroHorarios}
           </a>
         </div>
       </div>
@@ -359,7 +362,7 @@ export function Filme({ iniciar, reduzido }: { iniciar: boolean; reduzido: boole
         {filme.cenas.map((c, i) => (
           <article key={c.rotulo} className="legenda" aria-hidden={cena !== i}>
             <p className="legenda__rotulo rotulo">
-              {String(i + 1).padStart(2, '0')} · {c.rotulo}
+              {c.rotulo}
             </p>
             <h2 className="legenda__titulo">
               {c.titulo.map((l) => (
@@ -373,10 +376,7 @@ export function Filme({ iniciar, reduzido }: { iniciar: boolean; reduzido: boole
         ))}
       </div>
 
-      <div className="filme__hud rotulo" aria-hidden="true">
-        <span>
-          <b>{String(cena + 1).padStart(2, '0')}</b> / {String(n).padStart(2, '0')}
-        </span>
+      <div className="filme__hud" aria-hidden="true">
         <span className="filme__barra">
           <i />
         </span>
