@@ -33,8 +33,8 @@ export const config: Config = {
     icone: 'folha',
   },
   descricao: {
-    pt: 'Bistrô de serra com cozinha de fogo baixo, horta no quintal e mesa farta, de quarta a domingo.',
-    en: 'A mountain bistro with slow-fire cooking, a kitchen garden out back and generous tables, Wednesday to Sunday.',
+    pt: 'Bistrô de serra com cozinha a lenha, horta no quintal e mesa farta, de quarta a domingo.',
+    en: 'A mountain bistro with wood-fired cooking, a kitchen garden out back and generous tables, Wednesday to Sunday.',
   },
 
   local: {
@@ -59,7 +59,7 @@ export const config: Config = {
       { abre: 12, fecha: 23 }, // sexta
       { abre: 12, fecha: 23 }, // sábado
     ],
-    resumo: { pt: 'Quarta a domingo, 12h às 23h', en: 'Wednesday to Sunday, noon to 11 pm' },
+    resumo: { pt: 'Quarta a domingo, das 12h às 23h', en: 'Wednesday to Sunday, noon to 11 pm' },
   },
 
   secoes: {
@@ -81,7 +81,7 @@ export const config: Config = {
       {
         rotulo: { pt: 'A cozinha', en: 'The kitchen' },
         titulo: [
-          { pt: 'Fogo baixo,', en: 'Low heat,' },
+          { pt: 'Brasa viva,', en: 'Live fire,' },
           { pt: 'tempo de sobra.', en: 'no hurry.' },
         ],
         texto: {
@@ -272,7 +272,7 @@ export const config: Config = {
   casa: {
     ambientes: [
       {
-        rotulo: { pt: 'Ambiente 01 — o salão', en: 'Space 01 — the dining room' },
+        rotulo: { pt: 'Dentro', en: 'Indoors' },
         nome: [
           { pt: 'O salão', en: 'The wooden' },
           { pt: 'de madeira', en: 'dining room' },
@@ -287,12 +287,12 @@ export const config: Config = {
         ],
       },
       {
-        rotulo: { pt: 'Ambiente 02 — a varanda', en: 'Space 02 — the porch' },
+        rotulo: { pt: 'Ao ar livre', en: 'Outdoors' },
         nome: [
           { pt: 'A varanda', en: 'The garden' },
           { pt: 'do jardim', en: 'porch' },
         ],
-        ficha: { pt: 'Ar livre · pet friendly · vista para a serra', en: 'Open air · pet friendly · mountain view' },
+        ficha: { pt: 'Guarda-sóis · jardim florido · vista para a serra', en: 'Umbrellas · garden in bloom · mountain view' },
         frase: { pt: 'Seu cachorro também é convidado.', en: 'Your dog is invited too.' },
         fotos: [
           { src: M + 'casa-varanda-1.jpg', alt: { pt: 'Varanda com guarda-sóis entre as árvores', en: 'Porch with umbrellas among the trees' }, legenda: { pt: 'A varanda', en: 'The porch' } },
@@ -302,7 +302,7 @@ export const config: Config = {
         ],
       },
       {
-        rotulo: { pt: 'Ambiente 03 — a padaria', en: 'Space 03 — the bakery' },
+        rotulo: { pt: 'Para levar', en: 'To take away' },
         nome: [
           { pt: 'A padaria', en: 'The house' },
           { pt: 'da casa', en: 'bakery' },
@@ -346,11 +346,11 @@ export const config: Config = {
     foto: { src: M + 'visite.jpg', alt: { pt: 'Fachada com toldos vermelhos ao anoitecer', en: 'Storefront with red awnings at dusk' } },
     info: [
       {
-        rotulo: { pt: '(Na chegada)', en: '(On arrival)' },
+        rotulo: { pt: 'Na chegada', en: 'On arrival' },
         texto: { pt: 'Estacionamento com manobrista. Pets são bem-vindos na varanda.', en: 'Valet parking. Pets are welcome on the porch.' },
       },
       {
-        rotulo: { pt: '(Encomendas)', en: '(Orders)' },
+        rotulo: { pt: 'Encomendas', en: 'Orders' },
         texto: {
           pt: 'Pães de fermentação natural e bolos inteiros, com 24 horas de antecedência.',
           en: "Sourdough loaves and whole cakes, with 24 hours' notice.",
@@ -366,7 +366,7 @@ export const config: Config = {
       { pt: 'à mesa.', en: 'at the table.' },
     ],
     foto: { src: M + 'reserva.jpg', alt: { pt: 'Mesa posta com velas e folhagens', en: 'Table set with candles and greenery' } },
-    // h: horário de chegada no formato 24h "HH:MM" (o site mostra 12h30 em português e 12:30 em inglês)
+    // h: horário de chegada no formato 24h "HH:MM" (o site mostra 15h30 em português e 3:30 pm em inglês)
     horarios: [
       { h: '12:30', frase: { pt: 'Almoço com as sugestões do chef.', en: "Lunch with the chef's specials." } },
       { h: '15:30', frase: { pt: 'Café da tarde, bolo e pão de queijo quente.', en: 'Afternoon coffee, cake and warm cheese bread.' } },

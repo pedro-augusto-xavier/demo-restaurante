@@ -4,13 +4,17 @@
  */
 import { idioma } from './idioma';
 
-/** "HH:MM" (24h) como se escreve em cada idioma: 12h30 / 12:30. */
+/** "HH:MM" (24h) como se escreve em cada idioma: 15h30 / 3:30 pm. */
 const horaPt = (hhmm: string) => {
   const [h, m] = hhmm.split(':');
   return m === '00' ? `${Number(h)}h` : `${Number(h)}h${m}`;
 };
 /** Hora cheia em inglês: 12 → "noon", 23 → "11 pm". */
 const horaEn = (h: number) => (h === 12 ? 'noon' : h === 0 || h === 24 ? 'midnight' : `${h % 12} ${h < 12 ? 'am' : 'pm'}`);
+const horaMinutoEn = (hhmm: string) => {
+  const [h, m] = hhmm.split(':');
+  return m === '00' ? horaEn(Number(h)) : `${Number(h) % 12 || 12}:${m} ${Number(h) < 12 ? 'am' : 'pm'}`;
+};
 
 const pt = {
   locale: 'pt-BR',
@@ -23,8 +27,7 @@ const pt = {
   fecharMenu: 'Fechar menu',
   secoes: 'Seções',
   idioma: 'Idioma',
-  heroCardapio: '(Cardápio)',
-  heroHorarios: '(Horários)',
+  heroCardapio: 'Cardápio',
   reproduzir: 'Reproduzir vídeo',
   pausar: 'Pausar vídeo',
 
@@ -41,28 +44,30 @@ const pt = {
   abreEm: (quando: string, h: number) => `abre ${quando} às ${h}h`,
   faixaHoras: (abre: number, fecha: number) => `${abre}h–${fecha}h`,
   hora: horaPt,
+  /** Leitura do relógio de "O dia": sempre com os minutos, para não mudar de largura. */
+  relogio: (h: number, m: number) => `${h}h${String(m).padStart(2, '0')}`,
 
   horarioCaption: 'Horário de funcionamento',
-  endereco: '(Endereço)',
+  endereco: 'Endereço',
   abrirMapa: 'Abrir no mapa',
   hoje: 'Hoje',
   amanhaTitulo: 'Amanhã',
-  reservaRotulo: '(Reserva)',
+  reservaRotulo: 'Reserva',
   dia: 'Dia',
   horario: 'Horário',
   mesa: 'Mesa',
   pessoas: (n: number) => `${n} pessoas`,
-  reservarBotao: (resumo: string) => `Reservar — ${resumo}`,
-  visiteRotulo: '(Visite)',
-  horariosRotulo: '(Horários)',
-  contatoRotulo: '(Contato)',
-  avaliacaoRotulo: '(Avaliação)',
+  reservarBotao: (resumo: string) => `Reservar: ${resumo}`,
+  visiteRotulo: 'Visite',
+  horariosRotulo: 'Horários',
+  contatoRotulo: 'Contato',
+  avaliacaoRotulo: 'Avaliação',
   notaEm: (nota: string, fonte: string) => `Nota ${nota} no ${fonte}`,
   lerAvaliacoes: 'Ler as avaliações',
   topo: 'Voltar ao topo ↑',
 
   cardapio: 'Cardápio',
-  cardapioRotulo: '(Cardápio)',
+  cardapioRotulo: 'Cardápio',
   partesCardapio: 'Partes do cardápio',
   telas: 'Telas',
   hojeDia: (dia: string) => `Hoje, ${dia}`,
@@ -121,7 +126,7 @@ const pt = {
     total: 'Total',
     observacao: 'Observação (opcional)',
     observacaoExemplo: 'Sem cebola, por favor',
-    enviar: (total: string) => `Fazer pedido — ${total}`,
+    enviar: (total: string) => `Fazer pedido: ${total}`,
     feito: 'Pedido feito',
     retire: (quando: string, hora: string) => `Retire ${quando}, a partir das ${hora}.`,
     hoje: 'hoje',
@@ -143,8 +148,7 @@ const en: Ui = {
   fecharMenu: 'Close menu',
   secoes: 'Sections',
   idioma: 'Language',
-  heroCardapio: '(Menu)',
-  heroHorarios: '(Hours)',
+  heroCardapio: 'Menu',
   reproduzir: 'Play video',
   pausar: 'Pause video',
 
@@ -160,29 +164,30 @@ const en: Ui = {
   abreHoje: (h) => `opens today at ${horaEn(h)}`,
   abreEm: (quando, h) => `opens ${quando} at ${horaEn(h)}`,
   faixaHoras: (abre, fecha) => `${horaEn(abre)} – ${horaEn(fecha)}`,
-  hora: (hhmm) => hhmm,
+  hora: horaMinutoEn,
+  relogio: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}`,
 
   horarioCaption: 'Opening hours',
-  endereco: '(Address)',
+  endereco: 'Address',
   abrirMapa: 'Open in maps',
   hoje: 'Today',
   amanhaTitulo: 'Tomorrow',
-  reservaRotulo: '(Booking)',
+  reservaRotulo: 'Booking',
   dia: 'Day',
   horario: 'Time',
   mesa: 'Table',
   pessoas: (n) => `${n} people`,
-  reservarBotao: (resumo) => `Book — ${resumo}`,
-  visiteRotulo: '(Visit)',
-  horariosRotulo: '(Hours)',
-  contatoRotulo: '(Contact)',
-  avaliacaoRotulo: '(Rating)',
+  reservarBotao: (resumo) => `Book: ${resumo}`,
+  visiteRotulo: 'Visit',
+  horariosRotulo: 'Hours',
+  contatoRotulo: 'Contact',
+  avaliacaoRotulo: 'Rating',
   notaEm: (nota, fonte) => `Rated ${nota} on ${fonte}`,
   lerAvaliacoes: 'Read the reviews',
   topo: 'Back to top ↑',
 
   cardapio: 'Menu',
-  cardapioRotulo: '(Menu)',
+  cardapioRotulo: 'Menu',
   partesCardapio: 'Menu sections',
   telas: 'Pages',
   hojeDia: (dia) => `Today, ${dia}`,
@@ -240,7 +245,7 @@ const en: Ui = {
     total: 'Total',
     observacao: 'Note (optional)',
     observacaoExemplo: 'No onions, please',
-    enviar: (total) => `Place order — ${total}`,
+    enviar: (total) => `Place order: ${total}`,
     feito: 'Order placed',
     retire: (quando, hora) => `Pick it up ${quando}, from ${hora}.`,
     hoje: 'today',

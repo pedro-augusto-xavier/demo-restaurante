@@ -118,7 +118,7 @@ button {
   top: calc(12px + var(--faixa));
 }
 
-/* rótulo pequeno entre parênteses / numeração */
+/* rótulo pequeno */
 .rotulo {
   font-size: 13px;
   line-height: 1.4;
@@ -471,12 +471,28 @@ html:not(.movimento) .filme__cena--sobe {
 }
 .hero__links {
   display: flex;
-  gap: 22px;
+  align-items: center;
+  gap: 24px;
+}
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--texto-abertura);
+  color: var(--fundo-abertura);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+.hero__cta:hover {
+  background: var(--suave-abertura);
 }
 .hero__pausa {
   position: absolute;
   right: var(--m);
-  bottom: 84px;
+  bottom: 104px;
   z-index: 12;
   display: flex;
   align-items: center;
@@ -507,6 +523,8 @@ html:not(.movimento) .filme__cena--sobe {
 }
 .legendas {
   position: absolute;
+  color: var(--papel); /* sempre claro: fica sobre o vídeo escurecido, em qualquer tema */
+  --suave: var(--claro2);
   left: var(--m);
   bottom: 11svh;
   z-index: 11;
@@ -538,9 +556,6 @@ html:not(.movimento) .filme__cena--sobe {
   align-items: center;
   gap: 14px;
   color: var(--papel);
-}
-.filme__hud b {
-  font-weight: 600;
 }
 .filme__barra {
   width: 120px;
@@ -848,9 +863,6 @@ html:not(.movimento) .filme__cena--sobe {
 .mostrador__ponta {
   fill: var(--terracota);
 }
-.mostrador__eixo {
-  fill: var(--tinta);
-}
 .mostrador__fim {
   position: absolute;
   bottom: -26px;
@@ -883,6 +895,10 @@ html:not(.movimento) .filme__cena--sobe {
 }
 .momento.is-on .mascara > span {
   transform: none;
+}
+.momento__hora,
+.momento__texto {
+  background: var(--fundo-dia); /* o arco do relógio não passa por trás do texto */
 }
 .momento__hora {
   color: var(--tinta);
@@ -1335,13 +1351,13 @@ html:not(.movimento) .filme__cena--sobe {
   .ambiente__campo {
     position: relative;
     inset: auto;
-    height: 128vw;
+    height: 144vw;
     margin-top: 36px;
   }
-  .ph--a, .ambiente--d .ph--a { --x: 38%; --y: 8%; --w: 60%; }
+  .ph--a, .ambiente--d .ph--a { --x: 38%; --y: 7%; --w: 60%; }
   .ph--b, .ambiente--d .ph--b { --x: 0%; --y: 0%; --w: 33%; }
-  .ph--c, .ambiente--d .ph--c { --x: 0%; --y: 40%; --w: 31%; }
-  .ph--d, .ambiente--d .ph--d { --x: 30%; --y: 76%; --w: 46%; }
+  .ph--c, .ambiente--d .ph--c { --x: 0%; --y: 36%; --w: 31%; }
+  .ph--d, .ambiente--d .ph--d { --x: 30%; --y: 75%; --w: 46%; }
 
   .dia__cabeca {
     top: 84px;
